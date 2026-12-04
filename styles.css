@@ -1,0 +1,531 @@
+*  {
+box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  text-align: center;
+  background: radial-gradient(circle at center, #2c3e50, #1a252f);
+  margin: 0;
+  padding: 15px;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow: auto;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: 76px repeat(9, 50px) 76px;
+  grid-template-rows: 76px repeat(9, 50px) 76px;
+  gap: 2px;
+  background-color: #161a1d;
+  border: 7px solid #161a1d;
+  border-radius: 10px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  margin: auto;
+}
+
+.space {
+  background: linear-gradient(160deg, #d8eedb 0%, #c5e1c9 100%);
+  font-size: 8px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  cursor: pointer;
+  transition: filter 0.18s ease, box-shadow 0.35s ease, background 0.3s ease;
+}
+
+.space:hover {
+  filter: brightness(0.95);
+}
+
+.space.corner {
+  font-size: 10px;
+  justify-content: center;
+  padding: 4px;
+  background: linear-gradient(145deg, #cde6d0 0%, #b7d8bc 100%);
+}
+
+.space.landing-flash {
+  animation: spacePulse 0.7s ease-out;
+}
+
+@keyframes spacePulse {
+  0% { filter: brightness(1.22); }
+  50% { filter: brightness(1.12); }
+  100% { filter: brightness(1); }
+}
+
+.color-bar {
+  width: 100%;
+  height: 12px;
+  border-bottom: 2px solid #1b1b1b;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+}
+
+.space-name {
+  padding: 2px;
+  line-height: 1.05;
+  color: #111;
+}
+
+.price-tag {
+  font-size: 8px;
+  font-weight: 600;
+  color: #222;
+  padding-bottom: 2px;
+}
+
+.side-left .space-inner,
+.side-top .space-inner,
+.side-right .space-inner {
+  width: 50px;
+  height: 76px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.side-left .space-inner {
+  transform: rotate(90deg);
+}
+
+.side-top .space-inner {
+  transform: rotate(180deg);
+}
+
+.side-right .space-inner {
+  transform: rotate(-90deg);
+}
+
+.side-bottom .space-inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.center-area {
+  grid-column: 2 / 11;
+  grid-row: 2 / 11;
+  background: radial-gradient(circle at center, #eef7ef 0%, #d4ead7 75%, #c3dfc7 100%);
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 8px;
+  position: relative;
+}
+
+.logo-banner {
+  background-color: #d62828;
+  color: white;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  padding: 4px 16px;
+  border: 3px solid #fff;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+  transform: rotate(-18deg);
+  margin-bottom: 8px;
+  text-shadow: 2px 2px 0 #111;
+  pointer-events: none;
+}
+
+.deck {
+  position: absolute;
+  width: 72px;
+  height: 44px;
+  border: 2px dashed rgba(0, 0, 0, 0.35);
+  border-radius: 6px;
+  font-size: 7px;
+  font-weight: 800;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+
+.community-deck {
+  top: 16px;
+  left: 16px;
+  transform: rotate(-45deg);
+  background-color: rgba(135, 206, 235, 0.25);
+}
+
+.chance-deck {
+  bottom: 16px;
+  right: 16px;
+  transform: rotate(-45deg);
+  background-color: rgba(255, 165, 0, 0.25);
+}
+
+.dice-container {
+  display: flex;
+  gap: 10px;
+  margin: 6px 0;
+  pointer-events: none;
+}
+
+.die {
+  width: 42px;
+  height: 42px;
+  background: linear-gradient(145deg, #ffffff, #e6e6e6);
+  border: 2px solid #222;
+  border-radius: 9px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  padding: 5px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25), inset 0 2px 3px #fff;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+}
+
+.die.rolling {
+  animation: diceTumble 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.35), inset 0 2px 4px #fff;
+}
+
+@keyframes diceTumble {
+  0%   { transform: translateY(0px) rotate(0deg) scale(1); }
+  20%  { transform: translateY(-10px) rotate(-18deg) scale(1.1); }
+  40%  { transform: translateY(-4px) rotate(14deg) scale(1.06); }
+  60%  { transform: translateY(-12px) rotate(-12deg) scale(1.12); }
+  80%  { transform: translateY(-3px) rotate(10deg) scale(1.05); }
+  100% { transform: translateY(0px) rotate(0deg) scale(1); }
+}
+
+.dot {
+  width: 6.5px;
+  height: 6.5px;
+  background-color: #1b1b1b;
+  border-radius: 50%;
+  margin: auto;
+  visibility: hidden;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6);
+  transition: opacity 0.08s ease, transform 0.12s ease;
+}
+
+.dot.show {
+  visibility: visible;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin: 5px 0;
+  position: relative;
+  z-index: 50;
+}
+
+button {
+  padding: 5px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.25);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+#roll-btn { background-color: #2a9d8f; color: white; }
+#roll-btn:hover:not(:disabled) { background-color: #21867a; }
+
+#buy-btn { background-color: #e76f51; color: white; }
+#buy-btn:hover:not(:disabled) { background-color: #d65a3c; }
+
+#build-btn { background-color: #2b9348; color: white; }
+#build-btn:hover:not(:disabled) { background-color: #237a3b; }
+
+#trade-btn { background-color: #f4a261; color: #111; }
+#trade-btn:hover:not(:disabled) { background-color: #e08e45; }
+
+#end-turn-btn { background-color: #457b9d; color: white; }
+#end-turn-btn:hover:not(:disabled) { background-color: #35607c; }
+
+#save-btn { background-color: #3a86ff; color: white; }
+#save-btn:hover:not(:disabled) { background-color: #266dd3; }
+
+#reset-btn { background-color: #d62828; color: white; }
+#reset-btn:hover:not(:disabled) { background-color: #b01e1e; }
+
+button:disabled {
+  background-color: #999;
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.status-card {
+  background-color: rgba(255, 255, 255, 0.92);
+  border: 2px solid #222;
+  border-radius: 8px;
+  padding: 6px 8px;
+  width: 330px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+  position: relative;
+  z-index: 20;
+}
+
+#dice-result {
+  margin: 0 0 5px 0;
+  font-size: 11px;
+  color: #111;
+  min-height: 24px;
+}
+
+.scoreboard {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3px;
+  margin-bottom: 5px;
+}
+
+.player-pill {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #1b1b1b;
+  color: white;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  border: 2px solid transparent;
+}
+
+.player-pill.active-turn {
+  border-color: #ffd166;
+  background-color: #2b2d42;
+}
+
+.pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 4px;
+  border: 1px solid white;
+}
+
+.deeds-section {
+  text-align: left;
+  border-top: 1px solid #ccc;
+  padding-top: 4px;
+}
+
+.deeds-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 3px;
+}
+
+.deeds-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #444;
+}
+
+.save-indicator {
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #2b9348;
+}
+
+.owned-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  max-height: 44px;
+  overflow-y: auto;
+  font-size: 10px;
+  color: #555;
+}
+
+.deed-chip {
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 3px;
+  border: 1px solid #222;
+  cursor: pointer;
+  color: #111;
+  background-color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.deed-chip:hover {
+  transform: scale(1.05);
+}
+
+.deed-swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  border: 1px solid #111;
+}
+
+.token {
+  width: 14px;
+  height: 14px;
+  border: 2px solid white;
+  border-radius: 50%;
+  position: absolute;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.6);
+  z-index: 10;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
+}
+
+.token-0 { top: 28%; left: 28%; }
+.token-1 { top: 28%; right: 20%; }
+.token-2 { bottom: 20%; left: 28%; }
+.token-3 { bottom: 20%; right: 20%; }
+
+.token.hop {
+  transform: translateY(-11px) scale(1.32);
+  box-shadow: 0 10px 12px rgba(0, 0, 0, 0.45);
+}
+
+.house-icon {
+  width: 7px;
+  height: 7px;
+  background-color: #55a630;
+  border: 1px solid #fff;
+  border-radius: 1px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.hotel-icon {
+  width: 16px;
+  height: 8px;
+  background-color: #d90429;
+  border: 1px solid #fff;
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.card-modal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 260px;
+  background-color: #fffdf7;
+  border: 3px solid #1b1b1b;
+  border-radius: 10px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.65);
+  z-index: 60;
+  overflow: hidden;
+  animation: cardPopIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes cardPopIn {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -44%) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.card-header {
+  background-color: #ff9f1c;
+  color: #111;
+  font-weight: 900;
+  font-size: 12px;
+  padding: 8px;
+  border-bottom: 2px solid #1b1b1b;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.card-body {
+  padding: 12px;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: #222;
+}
+
+#card-close-btn {
+  background-color: #2a9d8f;
+Use code with caution.
+color: white;
+margin-bottom: 10px;
+padding: 5px 20px;
+}
+.card-modal.deed-style {
+width: 255px;
+background-color: #ffffff;
+border: 2px solid #111;
+border-radius: 6px;
+padding: 8px;
+box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+}
+.trade-body {
+text-align: left;
+display: flex;
+flex-direction: column;
+gap: 5px;
+}
+.trade-body label {
+font-size: 10.5px;
+font-weight: 700;
+color: #222;
+}
+.trade-body select,
+.trade-body input {
+width: 100%;
+padding: 4px 6px;
+font-size: 11px;
+border: 1.5px solid #333;
+border-radius: 4px;
+}
+.trade-feedback {
+margin: 4px 0;
+font-size: 11px;
+font-weight: 700;
+color: #1d3557;
+min-height: 16px;
+}
+.trade-actions {
+display: flex;
+gap: 6px;
+justify-content: center;
+margin-top: 4px;
+}

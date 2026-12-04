@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Monopoly Web Edition</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <div class="board" id="board">
+      <div class="center-area">
+        <div class="deck community-deck">COMMUNITY<br>CHEST</div>
+        <div class="deck chance-deck">CHANCE<br>?</div>
+
+        <div class="logo-banner">MONOPOLY</div>
+
+        <div class="dice-container">
+          <div class="die" id="die1">
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+          </div>
+          <div class="die" id="die2">
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="roll-btn">Roll Dice</button>
+          <button id="buy-btn" disabled>Buy</button>
+          <button id="build-btn" disabled>Build</button>
+          <button id="trade-btn">Trade</button>
+          <button id="end-turn-btn" disabled>End Turn</button>
+          <button id="save-btn">Save</button>
+          <button id="reset-btn">New Game</button>
+        </div>
+
+        <div class="status-card">
+          <p id="dice-result">Your turn! Click <strong>Roll Dice</strong> to begin.</p>
+          <div class="scoreboard" id="scoreboard"></div>
+          <div class="deeds-section">
+            <div class="deeds-header">
+              <span class="deeds-label">Your Cards (Click to inspect):</span>
+              <span id="save-indicator" class="save-indicator">Auto-Save Ready</span>
+            </div>
+            <div class="owned-cards" id="owned-list">None yet</div>
+          </div>
+        </div>
+
+        <div class="card-modal" id="card-modal" style="display: none;">
+          <div class="card-header" id="card-header">CHANCE</div>
+          <div class="card-body" id="card-body">Card text goes here</div>
+          <button id="card-close-btn">OK</button>
+        </div>
+
+        <div class="card-modal trade-modal" id="trade-modal" style="display: none;">
+          <div class="card-header" style="background-color: #457b9d; color: #fff;">TRADE OFFER</div>
+          <div class="card-body trade-body">
+            <label>Trade With:</label>
+            <select id="trade-cpu-select"></select>
+
+            <label>Property Wanted:</label>
+            <select id="trade-prop-select"></select>
+
+            <label>Your Cash Offer ($):</label>
+            <input type="number" id="trade-offer-input" min="10" step="10" value="150" />
+
+            <p id="trade-feedback" class="trade-feedback"></p>
+
+            <div class="trade-actions" id="trade-actions"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
